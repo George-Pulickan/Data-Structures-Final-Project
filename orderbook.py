@@ -82,7 +82,7 @@ class OrderBook:
         self._clock = count()
         self._ids = count(1)
 
-    # ------------------------------------------------------------------ orders
+    # placing / cancelling orders
 
     def add_limit(self, side, price, quantity, order_id=None):
         """Submit a limit order. Returns the list of trades it produced."""
@@ -113,7 +113,7 @@ class OrderBook:
     def get_order(self, order_id):
         return self.orders.get(order_id)
 
-    # ------------------------------------------------------------- market data
+    # market data
 
     def best_bid(self):
         return self._best_price(self._bids)
@@ -138,7 +138,7 @@ class OrderBook:
         rows.sort(key=lambda row: row[0], reverse=(side == BUY))
         return rows[:n_levels]
 
-    # ---------------------------------------------------------------- internal
+    # helpers
 
     def _side(self, side):
         if side == BUY:
@@ -148,7 +148,7 @@ class OrderBook:
         raise ValueError(f"side must be {BUY!r} or {SELL!r}")
 
     def _new_order(self, side, price, quantity, order_id):
-        self._side(side)  # validates side
+        self._side(side)  # raises if side is bad
         if not isinstance(quantity, int) or quantity <= 0:
             raise ValueError("quantity must be a positive integer")
         if order_id is None:

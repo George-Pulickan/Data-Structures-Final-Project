@@ -1,4 +1,4 @@
-"""Walkthrough of the matching engine, for the project demo video.
+"""Demo of the matching engine (what I run in the video).
 
     python3 demo.py           # pauses between steps (press Enter)
     python3 demo.py --no-wait # runs straight through
